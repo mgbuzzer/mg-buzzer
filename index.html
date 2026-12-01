@@ -95,13 +95,14 @@
         <p class="muted" style="font-size:13px">Kirim laporan share link melalui menu Laporan.</p>
         <button class="btn secondary full" type="button" id="shareInfoBtn">Info Share Link</button>
       </div>
-      <div class="notice">Catatan: permintaan DB dan pembagian nomor unik masih memerlukan backend tepercaya. Menu Laporan digunakan untuk mengirim bukti screenshot agar dapat diperiksa admin.</div>
+      <div class="notice">Blast Game mengambil nomor dari stok DB yang tersedia di Firebase. Nomor yang sudah diberikan tidak bisa diambil member lain. Kuota harian maksimal 100 DB. Menu Laporan untuk mengirim bukti aktivitas.</div>
       <div id="taskStatus" class="status" role="status"></div>
     </section>
 
     <section id="page-jobs" class="page hidden">
       <h2>💼 Pekerjaan Saya</h2>
       <div id="summaryCards"><div class="card muted">Memuat data pekerjaan…</div></div>
+      <div class="card"><h3>Nomor DB Blast Game Saya</h3><div id="assignedGameList" class="muted">Belum ada DB yang diberikan.</div></div>
       <h2 style="margin-top:25px">📊 Ringkasan Pendapatan</h2>
       <div class="card">
         <div class="stats"><div class="stat"><small>Total DB/Link</small><b id="totalAllocated">0</b></div><div class="stat"><small>Berhasil</small><b id="totalSuccess">0</b></div><div class="stat"><small>Menunggu</small><b id="totalPending">0</b></div><div class="stat"><small>Pendapatan disetujui</small><b id="totalIncome">Rp 0</b></div></div>
@@ -174,7 +175,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, serverTimestamp, query, where, limit, getDocs, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
   const firebaseConfig = {
@@ -233,6 +234,8 @@
     $("welcomeName").textContent=user.displayName||"Member";
     $("memberEmail").textContent=user.email||"";
     $("profileEmail").value=user.email||"";
+    refreshGameQuota();
+    refreshAssignedGameList();
     try {
       const snap=await getDoc(doc(db,"members",user.uid));
       if(snap.exists()){
@@ -350,8 +353,3 @@
       $("reportForm").reset();
       $("reportType").value="";
       $("dbField").classList.add("hidden");
-      $("wifiField").classList.add("hidden");
-      $("linkField").classList.add("hidden");
-      showStatus("reportStatus","Laporan berhasil dikirim dan menunggu pemeriksaan admin.");
-    }catch(err){
-      showStatus("reportStatus","Gagal mengirim laporan: "+friendlyErro
