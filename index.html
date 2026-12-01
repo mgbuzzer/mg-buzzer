@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MG BUZZER</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#101827;
+color:white;
+padding-bottom:80px;
+}
+
+header{
+background:#172438;
+padding:22px;
+border-bottom:1px solid #29384d;
+}
+
+.logo{
+font-size:26px;
+font-weight:900;
+color:#a3e635;
+}
+
+header p{
+font-size:12px;
+color:#aab6c7;
+margin-top:6px;
+}
+
+.container{padding:18px}
+
+h2{font-size:20px;margin-bottom:18px}
+
+.card{
+background:#1c2a3d;
+border:1px solid #2c3c52;
+border-radius:14px;
+padding:18px;
+margin-bottom:14px;
+}
+
+.balance{
+background:linear-gradient(130deg,#426c35,#173c32);
+border-radius:17px;
+padding:23px;
+margin-bottom:22px;
+}
+
+.balance small{color:#d9edcf}
+.balance h1{font-size:30px;margin-top:12px}
+
+.menu{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:25px;
+}
+
+.menu .card{
+margin:0;
+text-align:center;
+cursor:pointer;
+}
+
+.icon{font-size:28px;margin-bottom:10px}
+.menu p{font-size:13px;color:#aab6c7}
+
+button{
+border:none;
+border-radius:10px;
+padding:13px 18px;
+background:#a3e635;
+color:#172438;
+font-weight:bold;
+cursor:pointer;
+}
+
+.full{width:100%}
+
+input,select{
+width:100%;
+padding:14px;
+margin:9px 0;
+border:1px solid #394a60;
+border-radius:10px;
+background:#1c2a3d;
+color:white;
+font-size:14px;
+}
+
+.hidden{display:none!important}
+
+.page{display:none}
+.page.active{display:block}
+
+.task{
+background:#1c2a3d;
+padding:17px;
+border-radius:13px;
+margin-bottom:12px;
+border:1px solid #34445a;
+}
+
+.task h3{margin-bottom:8px}
+.task p{font-size:13px;color:#aab6c7;margin-bottom:12px}
+
+.badge{
+background:#36532a;
+color:#c7f58b;
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#172438;
+display:flex;
+justify-content:space-around;
+padding:12px 3px;
+border-top:1px solid #394a60;
+}
+
+.bottom button{
+background:transparent;
+color:#aab6c7;
+padding:8px 5px;
+font-size:11px;
+}
+
+.bottom button.selected{color:#a3e635}
+
+.preview{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+small{color:#aab6c7}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MG BUZZER</div>
+<p>Member Dashboard</p>
+</header>
+
+<!-- LOGIN -->
+
+<section id="login" class="container">
+<div class="card" style="margin-top:50px">
+<h2>Selamat Datang!</h2>
+<p style="color:#aab6c7">Login ke akun MG BUZZER</p>
+
+<input id="namaLogin" placeholder="Nama member">
+<input id="emailLogin" type="email" placeholder="Alamat email">
+
+<button class="full" onclick="login()">MASUK SEKARANG</button>
+
+<p style="font-size:11px;color:#aab6c7;margin-top:15px">
+Versi demo. Login ini belum menggunakan autentikasi server.
+</p>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<main id="app" class="hidden">
+
+<section id="home" class="page active container">
+
+<div class="balance">
+<small>Total Pendapatan</small>
+<h1 id="total">Rp 0</h1>
+<small>Saldo dari laporan yang disetujui</small>
+</div>
+
+<h2>Menu Utama</h2>
+
+<div class="menu">
+
+<div class="card" onclick="showPage('tersedia')">
+<div class="icon">📋</div>
+<strong>Tugas Tersedia</strong>
+<p>Cari pekerjaan</p>
+</div>
+
+<div class="card" onclick="showPage('pekerjaan')">
+<div class="icon">💼</div>
+<strong>Pekerjaan Saya</strong>
+<p>Lihat pekerjaan</p>
+</div>
+
+<div class="card" onclick="showPage('profil')">
+<div class="icon">👤</div>
+<strong>Profil Saya</strong>
+<p>Data member</p>
+</div>
+
+<div class="card" onclick="logout()">
+<div class="icon">🚪</div>
+<strong>Keluar</strong>
+<p>Logout akun</p>
+</div>
+
+</div>
+
+<h2>Informasi</h2>
+<div class="card">
+<p>Selamat bergabung di MG BUZZER!</p>
+<br>
+<small>Pastikan setiap tugas dilakukan sesuai ketentuan dan hanya menghubungi kontak yang telah memberikan persetujuan.</small>
+</div>
+
+</section>
+
+<!-- TUGAS TERSEDIA -->
+
+<section id="tersedia" class="page container">
+
+<h2>📋 Tugas Tersedia</h2>
+
+<div class="task">
+<h3>🎮 Blast Game</h3>
+<p>Tugas promosi game kepada kontak yang telah menyetujui untuk dihubungi.</p>
+<span class="badge">Tugas Tersedia</span>
+<br><br>
+<button onclick="ambil('Blast Game')">Ambil Tugas</button>
+</div>
+
+<div class="task">
+<h3>📶 Blast Wifi</h3>
+<p>Tugas promosi layanan WiFi dari provider mitra kepada calon pelanggan yang menyetujui komunikasi.</p>
+<span class="badge">Tugas Tersedia</span>
+<br><br>
+<button onclick="ambil('Blast Wifi')">Ambil Tugas</button>
+</div>
+
+<div class="task">
+<h3>🔗 Share Link</h3>
+<p>Bagikan link produk dari toko atau mitra e-commerce.</p>
+<span class="badge">Tugas Tersedia</span>
+<br><br>
+<button onclick="ambil('Share Link')">Ambil Tugas</button>
+</div>
+
+</section>
+
+<!-- PEKERJAAN -->
+
+<section id="pekerjaan" class="page container">
+
+<h2>💼 Pekerjaan Saya</h2>
+
+<div id="daftarPekerjaan"></div>
+
+<h2 style="margin-top:25px">📤 Laporan Tugas</h2>
+
+<div class="card">
+
+<select id="pilihTugas">
+<option value="">Pilih pekerjaan</option>
+<option>Blast Game</option>
+<option>Blast Wifi</option>
+<option>Share Link</option>
+</select>
+
+<input id="target" placeholder="ID atau nomor kontak berizin">
+
+<input id="linkBukti" placeholder="Link bukti (opsional)">
+
+<label>Upload Screenshot Bukti</label>
+<input type="file" id="foto" accept="image/*">
+
+<img id="preview" class="preview hidden">
+
+<input id="pendapatan" type="number" placeholder="Nominal pendapatan (Rp)">
+
+<button class="full" onclick="lapor()">KIRIM LAPORAN</button>
+
+</div>
+
+<h2>Riwayat Laporan</h2>
+<div id="riwayat"></div>
+
+</section>
+
+<!-- PROFIL -->
+
+<section id="profil" class="page container">
+
+<h2>👤 Profil Saya</h2>
+
+<div class="card">
+
+<div style="text-align:center;font-size:50px">👤</div>
+
+<h3 id="namaProfil" style="text-align:center">Member</h3>
+
+<br>
+
+<label>Nama Member</label>
+<input id="namaEdit">
+
+<label>Email</label>
+<input id="emailEdit">
+
+<label>Nomor HP</label>
+<input id="hpEdit" placeholder="Nomor HP">
+
+<label>Nomor Rekening</label>
+<input id="rekEdit" placeholder="Nomor rekening">
+
+<button class="full" onclick="simpanProfil()">SIMPAN PROFIL</button>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- NAVIGASI -->
+
+<nav id="nav" class="bottom hidden">
+
+<button onclick="showPage('home')" id="navhome" class="selected">🏠<br>Home</button>
+
+<button onclick="showPage('tersedia')" id="navtersedia">📋<br>Tugas</button>
+
+<button onclick="showPage('pekerjaan')" id="navpekerjaan">💼<br>Pekerjaan</button>
+
+<button onclick="showPage('profil')" id="navprofil">👤<br>Profil</button>
+
+</nav>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem('mg_user')) || null;
+
+let jobs = JSON.parse(localStorage.getItem('mg_jobs')) || [];
+
+let reports = JSON.parse(localStorage.getItem('mg_reports')) || [];
+
+let bukti = '';
+
+function login(){
+
+let nama=document.getElementById('namaLogin').value;
+let email=document.getElementById('emailLogin').value;
+
+if(!nama || !email){
+alert('Isi nama dan email terlebih dahulu');
+return;
+}
+
+user={nama,email,hp:'',rek:''};
+
+localStorage.setItem('mg_user',JSON.stringify(user));
+
+mulai();
+
+}
+
+function mulai(){
+
+if(!user)return;
+
+document.getElementById('login').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('nav').classList.remove('hidden');
+
+document.getElementById('namaProfil').innerText=user.nama;
+document.getElementById('namaEdit').value=user.nama;
+document.getElementById('emailEdit').value=user.email;
+document.getElementById('hpEdit').value=user.hp || '';
+document.getElementById('rekEdit').value=user.rek || '';
+
+render();
+
+}
+
+function logout(){
+
+localStorage.removeItem('mg_user');
+user=null;
+location.reload();
+
+}
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.bottom button').forEach(b=>{
+b.classList.remove('selected');
+});
+
+let nav=document.getElementById('nav'+id);
+if(nav)nav.classList.add('selected');
+
+render();
+
+}
+
+function ambil(nama){
+
+if(jobs.some(j=>j.nama===nama && j.status==='Aktif')){
+alert('Kamu sudah mengambil tugas ini.');
+return;
+}
+
+jobs.push({
+nama:nama,
+status:'Aktif',
+tanggal:new Date().toLocaleDateString('id-ID')
+});
+
+save();
+
+alert('Tugas berhasil diambil!');
+
+render();
+
+showPage('pekerjaan');
+
+}
+
+document.getElementById('foto').addEventListener('change',function(){
+
+let file=this.files[0];
+
+if(!file)return;
+
+if(file.size>1500000){
+alert('Ukuran gambar maksimal 1,5 MB.');
+this.value='';
+return;
+}
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+
+bukti=e.target.result;
+
+let img=document.getElementById('preview');
+
+img.src=bukti;
+img.classList.remove('hidden');
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+function lapor(){
+
+let tugas=document.getElementById('pilihTugas').value;
+let target=document.getElementById('target').value;
+let pendapatan=Number(document.getElementById('pendapatan').value);
+
+if(!tugas || !target || !bukti || pendapatan<=0){
+alert('Lengkapi laporan dan upload screenshot.');
+return;
+}
+
+if(!jobs.some(j=>j.nama===tugas)){
+alert('Kamu belum mengambil tugas tersebut.');
+return;
+}
+
+reports.push({
+
+tugas:tugas,
+target:target,
+pendapatan:pendapatan,
+foto:bukti,
+status:'Menunggu Verifikasi',
+tanggal:new Date().toLocaleDateString('id-ID')
+
+});
+
+save();
+
+alert('Laporan berhasil dikirim.');
+
+document.getElementById('target').value='';
+document.getElementById('pendapatan').value='';
+document.getElementById('foto').value='';
+document.getElementById('preview').classList.add('hidden');
+
+bukti='';
+
+render();
+
+}
+
+function simpanProfil(){
+
+user.nama=document.getElementById('namaEdit').value;
+user.email=document.getElementById('emailEdit').value;
+user.hp=document.getElementById('hpEdit').value;
+user.rek=document.getElementById('rekEdit').value;
+
+localStorage.setItem('mg_user',JSON.stringify(user));
+
+document.getElementById('namaProfil').innerText=user.nama;
+
+alert('Profil tersimpan.');
+
+}
+
+function save(){
+
+localStorage.setItem('mg_jobs',JSON.stringify(jobs));
+localStorage.setItem('mg_reports',JSON.stringify(reports));
+
+}
+
+function render(){
+
+let total=reports
+.filter(r=>r.status==='Disetujui')
+.reduce((sum,r)=>sum+r.pendapatan,0);
+
+document.getElementById('total').innerText=
+'Rp '+total.toLocaleString('id-ID');
+
+document.getElementById('daftarPekerjaan').innerHTML=
+jobs.map(j=>`
+<div class="task">
+<h3>${j.nama}</h3>
+<p>Tanggal: ${j.tanggal}</p>
+<span class="badge">${j.status}</span>
+</div>
+`).join('') || '<p>Belum ada pekerjaan.</p>';
+
+document.getElementById('riwayat').innerHTML=
+reports.map(r=>`
+<div class="task">
+<h3>${r.tugas}</h3>
+<p>Target: ${r.target}</p>
+<p>Pendapatan: Rp ${r.pendapatan.toLocaleString('id-ID')}</p>
+<p>Status: ${r.status}</p>
+<img src="${r.foto}" style="width:100%;border-radius:8px">
+</div>
+`).join('') || '<p>Belum ada laporan.</p>';
+
+}
+
+if(user)mulai();
+
+</script>
+
+</body>
+</html>
