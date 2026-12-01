@@ -27,6 +27,11 @@
     .status{font-size:13px;margin-top:12px;line-height:1.5}.ok{color:var(--green)}.err{color:var(--danger)}
     .task-actions{display:flex;gap:8px;align-items:end}.task-actions>div{flex:1}
     .file-help{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
+    .report-choices{display:grid;gap:9px;margin-top:8px}
+    .report-choice{display:flex;align-items:center;gap:11px;margin:0;padding:13px;background:#0d192b;border:1px solid var(--line);border-radius:11px;color:var(--text);font-size:14px;cursor:pointer}
+    .report-choice:has(input:checked){border-color:var(--green);background:#172a2c}
+    .report-choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--green);margin:0}
+    .report-choice span{line-height:1.4}
     footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}
     @media(max-width:420px){.nav button{font-size:10px;padding:10px 2px}}
     @media(min-width:600px){.nav button{font-size:14px}.stats{grid-template-columns:repeat(4,1fr)}}
@@ -109,12 +114,17 @@
       <div class="card">
         <p class="muted" style="font-size:13px;line-height:1.5">Pilih jenis laporan, isi keterangan, lalu unggah screenshot bukti. Laporan akan tersimpan dengan status menunggu pemeriksaan admin.</p>
         <form id="reportForm">
-          <label>Jenis laporan</label>
-          <select id="reportType" required>
-            <option value="">Pilih jenis laporan</option>
-            <option value="blast_game">Bukti telah bermain game / nomor DB</option>
-            <option value="blast_wifi">Bukti pembelian atau penggunaan Blast Wifi</option>
-            <option value="share_link">Bukti telah share link</option>
+          <label>Pilih laporan</label>
+          <div class="report-choices">
+            <label class="report-choice"><input type="radio" name="reportChoice" value="blast_game" required><span>🎮 Bukti Blast Game / nomor DB</span></label>
+            <label class="report-choice"><input type="radio" name="reportChoice" value="blast_wifi"><span>📶 Bukti pembelian / penggunaan Blast Wifi</span></label>
+            <label class="report-choice"><input type="radio" name="reportChoice" value="share_link"><span>🔗 Bukti Share Link</span></label>
+          </div>
+          <select id="reportType" class="hidden" aria-hidden="true" tabindex="-1">
+            <option value=""></option>
+            <option value="blast_game">Blast Game</option>
+            <option value="blast_wifi">Blast Wifi</option>
+            <option value="share_link">Share Link</option>
           </select>
 
           <div id="dbField" class="hidden">
@@ -135,9 +145,9 @@
           <label>Keterangan tambahan (opsional)</label>
           <textarea id="reportNote" rows="3" maxlength="500" placeholder="Tulis keterangan singkat"></textarea>
 
-          <label>Upload screenshot bukti</label>
+          <label>Upload bukti (gambar atau video untuk Blast Game)</label>
           <input id="reportFile" type="file" accept="image/*" required>
-          <div class="file-help">Format gambar saja, maksimal 5 MB. Pastikan screenshot terbaca dan tidak dimanipulasi.</div>
+          <div id="reportFileHelp" class="file-help">Untuk laporan ini, unggah gambar JPG, PNG, atau WEBP maksimal 5 MB.</div>
 
           <button id="submitReportBtn" class="btn primary full" type="submit">Kirim Laporan</button>
         </form>
@@ -251,6 +261,14 @@
     }catch(err){showStatus("profileStatus","Gagal menyimpan profil: "+friendlyError(err),true);}
   });
 
+  // Pilihan laporan ditampilkan langsung sebagai tiga pilihan radio.
+  document.querySelectorAll('input[name="reportChoice"]').forEach(radio=>{
+    radio.addEventListener("change",()=>{
+      $("reportType").value=radio.value;
+      $("reportType").dispatchEvent(new Event("change"));
+    });
+  });
+
   // Form laporan: screenshot diunggah ke Firebase Storage, metadata disimpan di Firestore.
   $("reportType").addEventListener("change",()=>{
     const type=$("reportType").value;
@@ -260,6 +278,17 @@
     $("reportDbNumber").required=type==="blast_game";
     $("reportWifiInfo").required=type==="blast_wifi";
     $("reportShareLink").required=type==="share_link";
+
+    const fileInput=$("reportFile");
+    const help=$("reportFileHelp");
+    if(type==="blast_game"){
+      fileInput.accept="image/*,video/*";
+      help.textContent="Blast Game bisa memakai screenshot atau video bukti. Gambar maksimal 5 MB; video maksimal 50 MB. Format umum JPG, PNG, WEBP, MP4, atau WEBM.";
+    }else{
+      fileInput.accept="image/*";
+      help.textContent="Untuk laporan Wifi dan Share Link, unggah screenshot gambar JPG, PNG, atau WEBP maksimal 5 MB.";
+    }
+    fileInput.value="";
   });
 
   $("reportForm").addEventListener("submit",async e=>{
@@ -269,11 +298,24 @@
 
     const type=$("reportType").value;
     const file=$("reportFile").files[0];
-    const allowedTypes=["image/jpeg","image/png","image/webp"];
+    const imageTypes=["image/jpeg","image/png","image/webp"];
+    const videoTypes=["video/mp4","video/webm"];
     if(!type){showStatus("reportStatus","Pilih jenis laporan.",true);return;}
-    if(!file){showStatus("reportStatus","Pilih screenshot bukti terlebih dahulu.",true);return;}
-    if(!allowedTypes.includes(file.type)){showStatus("reportStatus","File harus berupa JPG, PNG, atau WEBP.",true);return;}
-    if(file.size>5*1024*1024){showStatus("reportStatus","Ukuran file maksimal 5 MB.",true);return;}
+    if(!file){showStatus("reportStatus","Pilih file bukti terlebih dahulu.",true);return;}
+
+    const isImage=imageTypes.includes(file.type);
+    const isGameVideo=type==="blast_game" && videoTypes.includes(file.type);
+    if(!isImage && !isGameVideo){
+      showStatus("reportStatus",type==="blast_game"
+        ?"Blast Game menerima gambar JPG/PNG/WEBP atau video MP4/WEBM."
+        :"Laporan ini hanya menerima gambar JPG, PNG, atau WEBP.",true);
+      return;
+    }
+    const maxSize=isGameVideo?50*1024*1024:5*1024*1024;
+    if(file.size>maxSize){
+      showStatus("reportStatus",isGameVideo?"Ukuran video maksimal 50 MB.":"Ukuran gambar maksimal 5 MB.",true);
+      return;
+    }
 
     const btn=$("submitReportBtn");
     btn.disabled=true;btn.textContent="Mengunggah bukti…";
@@ -299,54 +341,17 @@
         storagePath:filePath,
         imageName:file.name,
         imageType:file.type,
+        mediaType:isGameVideo?"video":"image",
         imageSize:file.size,
         status:"pending",
         createdAt:serverTimestamp()
       };
       await addDoc(collection(db,"reports"),reportData);
       $("reportForm").reset();
+      $("reportType").value="";
       $("dbField").classList.add("hidden");
       $("wifiField").classList.add("hidden");
       $("linkField").classList.add("hidden");
       showStatus("reportStatus","Laporan berhasil dikirim dan menunggu pemeriksaan admin.");
     }catch(err){
-      showStatus("reportStatus","Gagal mengirim laporan: "+friendlyError(err),true);
-    }finally{
-      btn.disabled=false;btn.textContent="Kirim Laporan";
-    }
-  });
-
-  document.querySelectorAll(".requestForm").forEach(form=>form.addEventListener("submit",e=>{
-    e.preventDefault();
-    const amount=Number(form.querySelector("input").value);
-    const kind=form.dataset.kind;
-    if(!Number.isInteger(amount)||amount<1||amount>100){
-      showStatus("taskStatus","Masukkan jumlah DB antara 1 sampai 100.",true); return;
-    }
-    showStatus("taskStatus",`Permintaan ${kind==="blast_game"?"Blast Game":"Blast Wifi"} sebanyak ${amount} DB belum dikirim. Backend pembagian aman perlu disiapkan terlebih dahulu.`,true);
-  }));
-  $("shareInfoBtn").addEventListener("click",()=>{
-    document.querySelector('[data-page="reports"]').click();
-    $("reportType").value="share_link";
-    $("reportType").dispatchEvent(new Event("change"));
-    showStatus("taskStatus","Silakan isi link dan unggah screenshot bukti pada menu Laporan.");
-  });
-  $("gameQuota").textContent="Belum aktif";
-  $("wifiQuota").textContent="Belum aktif";
-
-  function friendlyError(err){
-    const map={
-      "auth/email-already-in-use":"Email sudah terdaftar.",
-      "auth/invalid-email":"Format email tidak valid.",
-      "auth/weak-password":"Password terlalu lemah.",
-      "auth/invalid-credential":"Email atau password salah.",
-      "auth/network-request-failed":"Koneksi internet bermasalah.",
-      "permission-denied":"Akses Firestore ditolak. Periksa Firestore Security Rules.",
-      "storage/unauthorized":"Upload ditolak. Periksa Firebase Storage Security Rules.",
-      "storage/canceled":"Upload dibatalkan."
-    };
-    return map[err.code]||err.message||"Terjadi kesalahan.";
-  }
-</script>
-</body>
-</html>
+      showStatus("reportStatus","Gagal mengirim laporan: "+friendlyErro
