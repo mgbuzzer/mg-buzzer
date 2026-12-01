@@ -1,255 +1,232 @@
-<section id="pekerjaan" class="page container">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1424">
+  <title>MG BUZZER</title>
+  <style>
+    :root{--bg:#0b1424;--panel:#142238;--panel2:#1b2d46;--line:#30445f;--text:#edf4ff;--muted:#9aacc3;--green:#a3e635;--danger:#fb7185}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:18px}
+    .brand{display:flex;align-items:center;gap:12px;margin:10px 0 22px}.logo{width:44px;height:44px;border-radius:13px;background:var(--green);color:#102018;display:grid;place-items:center;font-weight:900;font-size:19px}
+    h1{font-size:21px;margin:0}.sub,.muted,small{color:var(--muted)}.sub{font-size:12px;margin-top:4px}
+    .panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}
+    h2{font-size:19px;margin:8px 0 14px}h3{font-size:16px;margin:0 0 10px}.hidden{display:none!important}
+    label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+    input,select{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}
+    input:focus,select:focus{border-color:var(--green)}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700}
+    .primary{background:var(--green);color:#15220d}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    .danger{background:#512535;color:#ffe5ea}.full{width:100%;margin-top:14px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+    .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:11px;font-size:12px}
+    .nav button.active{color:var(--green);border-color:var(--green);background:#172a2c}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#263b50;color:var(--green);font-size:11px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0e1b2d;border-radius:12px;padding:13px}.stat b{display:block;font-size:21px;margin-top:6px}
+    .notice{padding:12px;border-radius:10px;background:#263047;color:#dce8f8;font-size:13px;line-height:1.5}
+    .status{font-size:13px;margin-top:12px;line-height:1.5}.ok{color:var(--green)}.err{color:var(--danger)}
+    .task-actions{display:flex;gap:8px;align-items:end}.task-actions>div{flex:1}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}
+    @media(min-width:600px){.nav button{font-size:14px}.stats{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo">MG</div>
+    <div><h1>MG BUZZER</h1><div class="sub">Member workspace</div></div>
+  </header>
 
-<h2>💼 Pekerjaan Saya</h2>
+  <section id="authView" class="panel">
+    <h2>Masuk ke MG BUZZER</h2>
+    <p class="muted" style="font-size:13px">Gunakan email dan password akun member.</p>
+    <form id="loginForm">
+      <label>Email</label><input id="loginEmail" type="email" autocomplete="email" required>
+      <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6">
+      <button class="btn primary full" type="submit">Masuk</button>
+    </form>
+    <div style="height:1px;background:var(--line);margin:20px 0"></div>
+    <h3>Belum punya akun?</h3>
+    <form id="registerForm">
+      <label>Nama lengkap</label><input id="regName" required maxlength="80">
+      <label>Email</label><input id="regEmail" type="email" autocomplete="email" required>
+      <label>Password (minimal 6 karakter)</label><input id="regPassword" type="password" autocomplete="new-password" required minlength="6">
+      <button class="btn secondary full" type="submit">Daftar Member</button>
+    </form>
+    <div id="authStatus" class="status" role="status"></div>
+  </section>
 
-<div id="summaryCards"></div>
+  <main id="appView" class="hidden">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><small>Selamat datang</small><h3 id="welcomeName" style="margin:5px 0">Member</h3><div id="memberEmail" class="sub"></div></div>
+      <button id="logoutBtn" class="btn secondary">Keluar</button>
+    </div>
 
-<h2 style="margin-top:25px">
-📊 Ringkasan Pendapatan
-</h2>
+    <nav class="nav">
+      <button class="active" data-page="tasks">📋<br>Tugas Tersedia</button>
+      <button data-page="jobs">💼<br>Pekerjaan Saya</button>
+      <button data-page="profile">👤<br>Profil Saya</button>
+    </nav>
 
-<div class="card" style="overflow-x:auto">
+    <section id="page-tasks" class="page">
+      <h2>Tugas Tersedia</h2>
+      <div class="card">
+        <span class="badge">BLAST GAME</span><h3 style="margin-top:12px">Blast Game</h3>
+        <p class="muted" style="font-size:13px">Jatah harian: 50 DB. Pengambilan dapat dicicil beberapa kali.</p>
+        <div class="stats"><div class="stat"><small>Jatah harian</small><b>50</b></div><div class="stat"><small>Sisa kuota</small><b id="gameQuota">—</b></div></div>
+        <form class="requestForm" data-kind="blast_game"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="50" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
+      </div>
+      <div class="card">
+        <span class="badge">BLAST WIFI</span><h3 style="margin-top:12px">Blast Wifi</h3>
+        <p class="muted" style="font-size:13px">Jatah harian: 50 DB. Kuota terpisah dari Blast Game.</p>
+        <div class="stats"><div class="stat"><small>Jatah harian</small><b>50</b></div><div class="stat"><small>Sisa kuota</small><b id="wifiQuota">—</b></div></div>
+        <form class="requestForm" data-kind="blast_wifi"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="50" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
+      </div>
+      <div class="card">
+        <span class="badge">SHARE LINK</span><h3 style="margin-top:12px">Share Link</h3>
+        <p class="muted" style="font-size:13px">Permintaan link produk dan pelaporan akan diaktifkan pada tahap integrasi berikutnya.</p>
+        <button class="btn secondary full" type="button" id="shareInfoBtn">Info Share Link</button>
+      </div>
+      <div class="notice">Catatan: tombol permintaan DB pada versi fondasi ini belum membagikan nomor DB. Pembagian nomor unik harus diproses melalui backend tepercaya agar tidak terjadi nomor ganda atau kuota terlampaui.</div>
+      <div id="taskStatus" class="status" role="status"></div>
+    </section>
 
-<table style="width:100%;border-collapse:collapse;
-text-align:center;font-size:12px">
+    <section id="page-jobs" class="page hidden">
+      <h2>💼 Pekerjaan Saya</h2>
+      <div id="summaryCards"><div class="card muted">Memuat data pekerjaan…</div></div>
+      <h2 style="margin-top:25px">📊 Ringkasan Pendapatan</h2>
+      <div class="card">
+        <div class="stats"><div class="stat"><small>Total DB/Link</small><b id="totalAllocated">0</b></div><div class="stat"><small>Berhasil</small><b id="totalSuccess">0</b></div><div class="stat"><small>Menunggu</small><b id="totalPending">0</b></div><div class="stat"><small>Pendapatan disetujui</small><b id="totalIncome">Rp 0</b></div></div>
+        <p class="muted" style="font-size:12px">Pendapatan hanya berasal dari laporan yang disetujui admin.</p>
+      </div>
+    </section>
 
-<thead>
-<tr style="color:#a3e635">
-<th>Jenis</th>
-<th>DB/Link</th>
-<th>Berhasil</th>
-<th>Pendapatan</th>
-</tr>
-</thead>
-
-<tbody id="incomeTable"></tbody>
-
-</table>
-
+    <section id="page-profile" class="page hidden">
+      <h2>👤 Profil Saya</h2>
+      <div class="card">
+        <label>Nama member</label><input id="profileName" maxlength="80">
+        <label>Email</label><input id="profileEmail" disabled>
+        <label>Nomor HP</label><input id="profilePhone" type="tel" maxlength="25">
+        <label>Nomor rekening</label><input id="profileBank" maxlength="80">
+        <button id="saveProfileBtn" class="btn primary full">Simpan Profil</button>
+        <div id="profileStatus" class="status"></div>
+      </div>
+    </section>
+  </main>
+  <footer>MG BUZZER · Versi fondasi 1.0</footer>
 </div>
 
-</section>
-
-<script>
-
-// MEMBER YANG SEDANG LOGIN
-// Ganti dengan ID member dari sistem login.
-let currentMemberId = "MEMBER001";
-
-// DATA DEMO PEKERJAAN
-let pekerjaanMember = [
-
-{
-memberId:"MEMBER001",
-type:"Blast Game",
-allocated:10
-},
-
-{
-memberId:"MEMBER001",
-type:"Blast Wifi",
-allocated:8
-},
-
-{
-memberId:"MEMBER001",
-type:"Share Link",
-allocated:2
-},
-
-{
-memberId:"MEMBER002",
-type:"Blast Game",
-allocated:50
-}
-
-];
-
-// DATA DEMO LAPORAN
-let laporanMember = [
-
-{
-memberId:"MEMBER001",
-type:"Blast Game",
-successful:4,
-income:100000,
-status:"Disetujui"
-},
-
-{
-memberId:"MEMBER001",
-type:"Blast Wifi",
-successful:3,
-income:75000,
-status:"Disetujui"
-},
-
-{
-memberId:"MEMBER001",
-type:"Share Link",
-successful:1,
-income:10000,
-status:"Disetujui"
-},
-
-{
-memberId:"MEMBER002",
-type:"Blast Game",
-successful:20,
-income:500000,
-status:"Disetujui"
-}
-
-];
-
-// FORMAT RUPIAH
-function formatRupiah(angka){
-
-return "Rp " + angka.toLocaleString("id-ID");
-
-}
-
-// HITUNG PEKERJAAN MEMBER
-function renderPekerjaanSaya(){
-
-const jenisTugas = [
-"Blast Game",
-"Blast Wifi",
-"Share Link"
-];
-
-let totalDB = 0;
-let totalBerhasil = 0;
-let totalPendapatan = 0;
-
-let cards = "";
-let table = "";
-
-// FILTER BERDASARKAN MEMBER LOGIN
-const pekerjaan = pekerjaanMember.filter(
-p => p.memberId === currentMemberId
-);
-
-const laporan = laporanMember.filter(
-l => l.memberId === currentMemberId
-);
-
-jenisTugas.forEach(jenis => {
-
-let tugas = pekerjaan.filter(
-p => p.type === jenis
-);
-
-let laporanTugas = laporan.filter(
-l => l.type === jenis
-);
-
-// TOTAL DB/LINK DIBERIKAN
-let diberikan = tugas.reduce(
-(sum,p) => sum + p.allocated,0
-);
-
-// HANYA LAPORAN DISETUJUI YANG DIHITUNG
-let berhasil = laporanTugas
-.filter(l => l.status === "Disetujui")
-.reduce((sum,l) => sum + l.successful,0);
-
-let pendapatan = laporanTugas
-.filter(l => l.status === "Disetujui")
-.reduce((sum,l) => sum + l.income,0);
-
-let belum = Math.max(0,diberikan-berhasil);
-
-totalDB += diberikan;
-totalBerhasil += berhasil;
-totalPendapatan += pendapatan;
-
-// KARTU PEKERJAAN
-cards += `
-
-<div class="card">
-
-<h3>${jenis}</h3>
-
-<div style="display:flex;
-justify-content:space-between;
-margin-top:18px">
-
-<div>
-<small>Total DB/Link</small>
-<h2>${diberikan}</h2>
-</div>
-
-<div>
-<small>Berhasil</small>
-<h2 style="color:#a3e635">${berhasil}</h2>
-</div>
-
-<div>
-<small>Belum</small>
-<h2>${belum}</h2>
-</div>
-
-</div>
-
-<hr style="border:1px solid #394a60;margin:15px 0">
-
-<small>Total Pendapatan</small>
-
-<h2 style="color:#a3e635;margin-top:8px">
-${formatRupiah(pendapatan)}
-</h2>
-
-</div>
-
-`;
-
-// TABEL
-table += `
-
-<tr style="border-bottom:1px solid #394a60">
-
-<td style="padding:12px 4px">${jenis}</td>
-
-<td>${diberikan}</td>
-
-<td style="color:#a3e635">${berhasil}</td>
-
-<td>${formatRupiah(pendapatan)}</td>
-
-</tr>
-
-`;
-
-});
-
-// TOTAL
-table += `
-
-<tr style="font-weight:bold;color:#a3e635">
-
-<td style="padding:15px 4px">TOTAL</td>
-
-<td>${totalDB}</td>
-
-<td>${totalBerhasil}</td>
-
-<td>${formatRupiah(totalPendapatan)}</td>
-
-</tr>
-
-`;
-
-// TAMPILKAN
-document.getElementById("summaryCards").innerHTML =
-cards || "<p>Belum ada pekerjaan.</p>";
-
-document.getElementById("incomeTable").innerHTML =
-table;
-
-}
-
-// JALANKAN
-renderPekerjaanSaya();
-
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA2bSBKj_YXQqSqOk3sdDFPEP9WXlElHzc",
+    authDomain: "mg-buzzer-8d69e.firebaseapp.com",
+    projectId: "mg-buzzer-8d69e",
+    storageBucket: "mg-buzzer-8d69e.firebasestorage.app",
+    messagingSenderId: "926345840932",
+    appId: "1:926345840932:web:15e1c79f097cc812300bb1",
+    measurementId: "G-TT62CTT0S4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = id => document.getElementById(id);
+  const showStatus = (id, message, isError=false) => {
+    const el=$(id); el.textContent=message; el.className="status "+(isError?"err":"ok");
+  };
+  const rupiah = n => "Rp " + Number(n||0).toLocaleString("id-ID");
+
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); showStatus("authStatus","Sedang masuk…");
+    try {
+      await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+      showStatus("authStatus","Login berhasil.");
+    } catch(err) { showStatus("authStatus",friendlyError(err),true); }
+  });
+
+  $("registerForm").addEventListener("submit", async e => {
+    e.preventDefault(); showStatus("authStatus","Membuat akun…");
+    try {
+      const name=$("regName").value.trim();
+      const cred=await createUserWithEmailAndPassword(auth,$("regEmail").value.trim(),$("regPassword").value);
+      await updateProfile(cred.user,{displayName:name});
+      await setDoc(doc(db,"members",cred.user.uid),{
+        uid:cred.user.uid, name, email:cred.user.email, phone:"", bankAccount:"",
+        role:"member", createdAt:serverTimestamp(), updatedAt:serverTimestamp()
+      });
+      showStatus("authStatus","Akun berhasil dibuat.");
+    } catch(err) { showStatus("authStatus",friendlyError(err),true); }
+  });
+
+  $("logoutBtn").addEventListener("click",()=>signOut(auth));
+  document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+    $("page-"+btn.dataset.page).classList.remove("hidden");
+  }));
+
+  onAuthStateChanged(auth, async user => {
+    $("authView").classList.toggle("hidden",!!user);
+    $("appView").classList.toggle("hidden",!user);
+    if(!user) return;
+    $("welcomeName").textContent=user.displayName||"Member";
+    $("memberEmail").textContent=user.email||"";
+    $("profileEmail").value=user.email||"";
+    try {
+      const snap=await getDoc(doc(db,"members",user.uid));
+      if(snap.exists()){
+        const m=snap.data();
+        $("welcomeName").textContent=m.name||user.displayName||"Member";
+        $("profileName").value=m.name||"";
+        $("profilePhone").value=m.phone||"";
+        $("profileBank").value=m.bankAccount||"";
+      } else {
+        showStatus("profileStatus","Profil Firestore belum ditemukan. Periksa Security Rules.",true);
+      }
+    } catch(err){ showStatus("profileStatus","Gagal membaca profil: "+friendlyError(err),true); }
+  });
+
+  $("saveProfileBtn").addEventListener("click",async()=>{
+    const user=auth.currentUser; if(!user)return;
+    try{
+      const name=$("profileName").value.trim();
+      await updateDoc(doc(db,"members",user.uid),{
+        name, phone:$("profilePhone").value.trim(),
+        bankAccount:$("profileBank").value.trim(), updatedAt:serverTimestamp()
+      });
+      await updateProfile(user,{displayName:name});
+      $("welcomeName").textContent=name||"Member";
+      showStatus("profileStatus","Profil berhasil disimpan.");
+    }catch(err){showStatus("profileStatus","Gagal menyimpan profil: "+friendlyError(err),true);}
+  });
+
+  document.querySelectorAll(".requestForm").forEach(form=>form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const amount=Number(form.querySelector("input").value);
+    const kind=form.dataset.kind;
+    if(!Number.isInteger(amount)||amount<1||amount>50){
+      showStatus("taskStatus","Masukkan jumlah DB antara 1 sampai 50.",true); return;
+    }
+    showStatus("taskStatus",`Permintaan ${kind==="blast_game"?"Blast Game":"Blast Wifi"} sebanyak ${amount} DB belum dikirim. Backend pembagian aman perlu disiapkan terlebih dahulu.`,true);
+  }));
+  $("shareInfoBtn").addEventListener("click",()=>showStatus("taskStatus","Fitur Share Link akan diaktifkan setelah alur stok link dan verifikasi laporan disiapkan."));
+  $("gameQuota").textContent="Belum aktif";
+  $("wifiQuota").textContent="Belum aktif";
+
+  function friendlyError(err){
+    const map={
+      "auth/email-already-in-use":"Email sudah terdaftar.",
+      "auth/invalid-email":"Format email tidak valid.",
+      "auth/weak-password":"Password terlalu lemah.",
+      "auth/invalid-credential":"Email atau password salah.",
+      "auth/network-request-failed":"Koneksi internet bermasalah.",
+      "permission-denied":"Akses Firestore ditolak. Periksa Security Rules."
+    };
+    return map[err.code]||err.message||"Terjadi kesalahan.";
+  }
 </script>
+</body>
+</html>
