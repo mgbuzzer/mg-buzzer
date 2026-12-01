@@ -28,4 +28,222 @@ text-align:center;font-size:12px">
 
 </div>
 
-</section>
+</section>// MEMBER YANG SEDANG LOGIN
+// Ganti dengan ID member dari sistem login.
+let currentMemberId = "MEMBER001";
+
+// DATA DEMO PEKERJAAN
+let pekerjaanMember = [
+
+{
+memberId:"MEMBER001",
+type:"Blast Game",
+allocated:10
+},
+
+{
+memberId:"MEMBER001",
+type:"Blast Wifi",
+allocated:8
+},
+
+{
+memberId:"MEMBER001",
+type:"Share Link",
+allocated:2
+},
+
+{
+memberId:"MEMBER002",
+type:"Blast Game",
+allocated:50
+}
+
+];
+
+// DATA DEMO LAPORAN
+let laporanMember = [
+
+{
+memberId:"MEMBER001",
+type:"Blast Game",
+successful:4,
+income:100000,
+status:"Disetujui"
+},
+
+{
+memberId:"MEMBER001",
+type:"Blast Wifi",
+successful:3,
+income:75000,
+status:"Disetujui"
+},
+
+{
+memberId:"MEMBER001",
+type:"Share Link",
+successful:1,
+income:10000,
+status:"Disetujui"
+},
+
+{
+memberId:"MEMBER002",
+type:"Blast Game",
+successful:20,
+income:500000,
+status:"Disetujui"
+}
+
+];
+
+// FORMAT RUPIAH
+function formatRupiah(angka){
+
+return "Rp " + angka.toLocaleString("id-ID");
+
+}
+
+// HITUNG PEKERJAAN MEMBER
+function renderPekerjaanSaya(){
+
+const jenisTugas = [
+"Blast Game",
+"Blast Wifi",
+"Share Link"
+];
+
+let totalDB = 0;
+let totalBerhasil = 0;
+let totalPendapatan = 0;
+
+let cards = "";
+let table = "";
+
+// FILTER BERDASARKAN MEMBER LOGIN
+const pekerjaan = pekerjaanMember.filter(
+p => p.memberId === currentMemberId
+);
+
+const laporan = laporanMember.filter(
+l => l.memberId === currentMemberId
+);
+
+jenisTugas.forEach(jenis => {
+
+let tugas = pekerjaan.filter(
+p => p.type === jenis
+);
+
+let laporanTugas = laporan.filter(
+l => l.type === jenis
+);
+
+// TOTAL DB/LINK DIBERIKAN
+let diberikan = tugas.reduce(
+(sum,p) => sum + p.allocated,0
+);
+
+// HANYA LAPORAN DISETUJUI YANG DIHITUNG
+let berhasil = laporanTugas
+.filter(l => l.status === "Disetujui")
+.reduce((sum,l) => sum + l.successful,0);
+
+let pendapatan = laporanTugas
+.filter(l => l.status === "Disetujui")
+.reduce((sum,l) => sum + l.income,0);
+
+let belum = Math.max(0,diberikan-berhasil);
+
+totalDB += diberikan;
+totalBerhasil += berhasil;
+totalPendapatan += pendapatan;
+
+// KARTU PEKERJAAN
+cards += `
+
+<div class="card">
+
+<h3>${jenis}</h3>
+
+<div style="display:flex;
+justify-content:space-between;
+margin-top:18px">
+
+<div>
+<small>Total DB/Link</small>
+<h2>${diberikan}</h2>
+</div>
+
+<div>
+<small>Berhasil</small>
+<h2 style="color:#a3e635">${berhasil}</h2>
+</div>
+
+<div>
+<small>Belum</small>
+<h2>${belum}</h2>
+</div>
+
+</div>
+
+<hr style="border:1px solid #394a60;margin:15px 0">
+
+<small>Total Pendapatan</small>
+
+<h2 style="color:#a3e635;margin-top:8px">
+${formatRupiah(pendapatan)}
+</h2>
+
+</div>
+
+`;
+
+// TABEL
+table += `
+
+<tr style="border-bottom:1px solid #394a60">
+
+<td style="padding:12px 4px">${jenis}</td>
+
+<td>${diberikan}</td>
+
+<td style="color:#a3e635">${berhasil}</td>
+
+<td>${formatRupiah(pendapatan)}</td>
+
+</tr>
+
+`;
+
+});
+
+// TOTAL
+table += `
+
+<tr style="font-weight:bold;color:#a3e635">
+
+<td style="padding:15px 4px">TOTAL</td>
+
+<td>${totalDB}</td>
+
+<td>${totalBerhasil}</td>
+
+<td>${formatRupiah(totalPendapatan)}</td>
+
+</tr>
+
+`;
+
+// TAMPILKAN
+document.getElementById("summaryCards").innerHTML =
+cards || "<p>Belum ada pekerjaan.</p>";
+
+document.getElementById("incomeTable").innerHTML =
+table;
+
+}
+
+// JALANKAN
+renderPekerjaanSaya();
