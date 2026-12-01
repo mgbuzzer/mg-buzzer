@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>MG BUZZER</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#101827;
+color:white;
+padding-bottom:85px;
+}
+header{
+padding:23px 20px;
+background:#172438;
+border-bottom:1px solid #29384d;
+}
+.logo{font-size:25px;font-weight:900;color:#a3e635}
+header p{font-size:12px;color:#aab6c7;margin-top:6px}
+.container{padding:20px}
+h2{font-size:21px;margin-bottom:18px}
+h3{font-size:16px}
+p{line-height:1.5}
+.hidden{display:none!important}
+.page{display:none}
+.page.active{display:block}
+
+input{
+width:100%;
+padding:14px;
+margin:9px 0 16px;
+border:1px solid #394a60;
+border-radius:10px;
+background:#1c2a3d;
+color:white;
+font-size:14px;
+}
+button{
+border:none;
+border-radius:10px;
+padding:13px 18px;
+background:#a3e635;
+color:#172438;
+font-weight:bold;
+cursor:pointer;
+}
+.full{width:100%}
+
+.card{
+background:#1c2a3d;
+border:1px solid #2c3c52;
+border-radius:15px;
+padding:18px;
+margin-bottom:14px;
+}
+.balance{
+background:linear-gradient(130deg,#426c35,#173c32);
+border-radius:17px;
+padding:23px;
+margin-bottom:25px;
+}
+.balance small{color:#d9edcf}
+.balance h1{font-size:30px;margin:12px 0}
+.menu{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-bottom:25px;
+}
+.menu .card{margin:0;cursor:pointer}
+.icon{font-size:28px;margin-bottom:12px}
+.menu p{font-size:12px;color:#aab6c7;margin-top:7px}
+.task p{font-size:13px;color:#aab6c7;margin:10px 0 15px}
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+background:#33465c;
+font-size:11px;
+margin:8px 0;
+}
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#172438;
+display:flex;
+justify-content:space-around;
+padding:12px 3px;
+border-top:1px solid #394a60;
+}
+.nav button{
+background:none;
+color:#aab6c7;
+font-size:11px;
+padding:5px;
+}
+.nav button.active{color:#a3e635}
+.muted{color:#aab6c7;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MG BUZZER</div>
+<p>MEMBER REWARD PLATFORM</p>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+<div style="margin-top:65px">
+<h2>Selamat Datang 👋</h2>
+<p class="muted">Silakan masuk ke akun MG BUZZER kamu.</p>
+
+<br>
+<label>Email</label>
+<input id="email" type="email" placeholder="Masukkan email">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Masukkan password">
+
+<button class="full" onclick="login()">LOGIN SEKARANG</button>
+
+<p id="message" style="color:#a3e635;margin-top:15px"></p>
+</div>
+</div>
+
+<!-- APPLICATION -->
+<div id="application" class="hidden">
+
+<div class="container">
+
+<!-- BERANDA -->
+<section id="home" class="page active">
+
+<div class="balance">
+<small>Total Pendapatan</small>
+<h1 id="total">Rp 0</h1>
+<p>Selamat bekerja di MG BUZZER!</p>
+</div>
+
+<h2>Menu Utama</h2>
+
+<div class="menu">
+
+<div class="card" onclick="openPage('tasks')">
+<div class="icon">📋</div>
+<h3>Tugas Tersedia</h3>
+<p>Lihat pekerjaan terbaru</p>
+</div>
+
+<div class="card" onclick="openPage('jobs')">
+<div class="icon">💼</div>
+<h3>Pekerjaan Saya</h3>
+<p>Kelola pekerjaan</p>
+</div>
+
+<div class="card" onclick="openPage('profile')">
+<div class="icon">👤</div>
+<h3>Profil Saya</h3>
+<p>Informasi akun</p>
+</div>
+
+<div class="card" onclick="openPage('income')">
+<div class="icon">💰</div>
+<h3>Pendapatan</h3>
+<p>Riwayat penghasilan</p>
+</div>
+
+</div>
+
+<h2>Informasi</h2>
+
+<div class="card">
+<h3>🎉 Selamat Bergabung!</h3>
+<p class="muted" style="margin-top:10px">
+Kerjakan tugas yang tersedia, kirim laporan, dan pantau pendapatan kamu.
+</p>
+</div>
+
+</section>
+
+<!-- TUGAS TERSEDIA -->
+<section id="tasks" class="page">
+
+<h2>Tugas Tersedia</h2>
+
+<div class="card task">
+<div class="icon">🎮</div>
+<h3>Blast Game</h3>
+<p>Ajak target yang telah menyetujui untuk dihubungi bermain game.</p>
+<button onclick="takeTask('Blast Game')">AMBIL TUGAS</button>
+</div>
+
+<div class="card task">
+<div class="icon">📶</div>
+<h3>Blast WiFi</h3>
+<p>Tawarkan layanan WiFi dari provider mitra kepada calon pelanggan yang bersedia.</p>
+<button onclick="takeTask('Blast WiFi')">AMBIL TUGAS</button>
+</div>
+
+<div class="card task">
+<div class="icon">🔗</div>
+<h3>Share Link</h3>
+<p>Bagikan link produk dari toko mitra dan pantau hasilnya.</p>
+<button onclick="takeTask('Share Link')">AMBIL TUGAS</button>
+</div>
+
+</section>
+
+<!-- PEKERJAAN S
