@@ -8,24 +8,27 @@
   <style>
     :root{--bg:#0b1424;--panel:#142238;--panel2:#1b2d46;--line:#30445f;--text:#edf4ff;--muted:#9aacc3;--green:#a3e635;--danger:#fb7185}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-    button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:18px}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:18px}
     .brand{display:flex;align-items:center;gap:12px;margin:10px 0 22px}.logo{width:44px;height:44px;border-radius:13px;background:var(--green);color:#102018;display:grid;place-items:center;font-weight:900;font-size:19px}
     h1{font-size:21px;margin:0}.sub,.muted,small{color:var(--muted)}.sub{font-size:12px;margin-top:4px}
     .panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}
     h2{font-size:19px;margin:8px 0 14px}h3{font-size:16px;margin:0 0 10px}.hidden{display:none!important}
     label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-    input,select{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}
-    input:focus,select:focus{border-color:var(--green)}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700}
+    input,select,textarea{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--green)}input[type=file]{padding:10px}
+    .btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700}
     .primary{background:var(--green);color:#15220d}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
     .danger{background:#512535;color:#ffe5ea}.full{width:100%;margin-top:14px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
-    .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:11px;font-size:12px}
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:11px;font-size:12px}
     .nav button.active{color:var(--green);border-color:var(--green);background:#172a2c}
     .badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#263b50;color:var(--green);font-size:11px}
     .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0e1b2d;border-radius:12px;padding:13px}.stat b{display:block;font-size:21px;margin-top:6px}
     .notice{padding:12px;border-radius:10px;background:#263047;color:#dce8f8;font-size:13px;line-height:1.5}
     .status{font-size:13px;margin-top:12px;line-height:1.5}.ok{color:var(--green)}.err{color:var(--danger)}
     .task-actions{display:flex;gap:8px;align-items:end}.task-actions>div{flex:1}
+    .file-help{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
     footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}
+    @media(max-width:420px){.nav button{font-size:10px;padding:10px 2px}}
     @media(min-width:600px){.nav button{font-size:14px}.stats{grid-template-columns:repeat(4,1fr)}}
   </style>
 </head>
@@ -62,31 +65,32 @@
     </div>
 
     <nav class="nav">
-      <button class="active" data-page="tasks">📋<br>Tugas Tersedia</button>
-      <button data-page="jobs">💼<br>Pekerjaan Saya</button>
-      <button data-page="profile">👤<br>Profil Saya</button>
+      <button class="active" data-page="tasks">📋<br>Tugas</button>
+      <button data-page="jobs">💼<br>Pekerjaan</button>
+      <button data-page="reports">🧾<br>Laporan</button>
+      <button data-page="profile">👤<br>Profil</button>
     </nav>
 
     <section id="page-tasks" class="page">
       <h2>Tugas Tersedia</h2>
       <div class="card">
         <span class="badge">BLAST GAME</span><h3 style="margin-top:12px">Blast Game</h3>
-        <p class="muted" style="font-size:13px">Jatah harian: 50 DB. Pengambilan dapat dicicil beberapa kali.</p>
-        <div class="stats"><div class="stat"><small>Jatah harian</small><b>50</b></div><div class="stat"><small>Sisa kuota</small><b id="gameQuota">—</b></div></div>
-        <form class="requestForm" data-kind="blast_game"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="50" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
+        <p class="muted" style="font-size:13px">Jatah harian: 100 DB. Pengambilan dapat dicicil beberapa kali.</p>
+        <div class="stats"><div class="stat"><small>Jatah harian</small><b>100</b></div><div class="stat"><small>Sisa kuota</small><b id="gameQuota">—</b></div></div>
+        <form class="requestForm" data-kind="blast_game"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="100" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
       </div>
       <div class="card">
         <span class="badge">BLAST WIFI</span><h3 style="margin-top:12px">Blast Wifi</h3>
-        <p class="muted" style="font-size:13px">Jatah harian: 50 DB. Kuota terpisah dari Blast Game.</p>
-        <div class="stats"><div class="stat"><small>Jatah harian</small><b>50</b></div><div class="stat"><small>Sisa kuota</small><b id="wifiQuota">—</b></div></div>
-        <form class="requestForm" data-kind="blast_wifi"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="50" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
+        <p class="muted" style="font-size:13px">Jatah harian: 100 DB. Kuota terpisah dari Blast Game.</p>
+        <div class="stats"><div class="stat"><small>Jatah harian</small><b>100</b></div><div class="stat"><small>Sisa kuota</small><b id="wifiQuota">—</b></div></div>
+        <form class="requestForm" data-kind="blast_wifi"><label>Jumlah DB yang ingin diminta</label><div class="task-actions"><div><input type="number" min="1" max="100" step="1" placeholder="Contoh: 10" required></div><button class="btn primary" type="submit">Minta DB</button></div></form>
       </div>
       <div class="card">
         <span class="badge">SHARE LINK</span><h3 style="margin-top:12px">Share Link</h3>
-        <p class="muted" style="font-size:13px">Permintaan link produk dan pelaporan akan diaktifkan pada tahap integrasi berikutnya.</p>
+        <p class="muted" style="font-size:13px">Kirim laporan share link melalui menu Laporan.</p>
         <button class="btn secondary full" type="button" id="shareInfoBtn">Info Share Link</button>
       </div>
-      <div class="notice">Catatan: tombol permintaan DB pada versi fondasi ini belum membagikan nomor DB. Pembagian nomor unik harus diproses melalui backend tepercaya agar tidak terjadi nomor ganda atau kuota terlampaui.</div>
+      <div class="notice">Catatan: permintaan DB dan pembagian nomor unik masih memerlukan backend tepercaya. Menu Laporan digunakan untuk mengirim bukti screenshot agar dapat diperiksa admin.</div>
       <div id="taskStatus" class="status" role="status"></div>
     </section>
 
@@ -98,6 +102,48 @@
         <div class="stats"><div class="stat"><small>Total DB/Link</small><b id="totalAllocated">0</b></div><div class="stat"><small>Berhasil</small><b id="totalSuccess">0</b></div><div class="stat"><small>Menunggu</small><b id="totalPending">0</b></div><div class="stat"><small>Pendapatan disetujui</small><b id="totalIncome">Rp 0</b></div></div>
         <p class="muted" style="font-size:12px">Pendapatan hanya berasal dari laporan yang disetujui admin.</p>
       </div>
+    </section>
+
+    <section id="page-reports" class="page hidden">
+      <h2>🧾 Input Laporan</h2>
+      <div class="card">
+        <p class="muted" style="font-size:13px;line-height:1.5">Pilih jenis laporan, isi keterangan, lalu unggah screenshot bukti. Laporan akan tersimpan dengan status menunggu pemeriksaan admin.</p>
+        <form id="reportForm">
+          <label>Jenis laporan</label>
+          <select id="reportType" required>
+            <option value="">Pilih jenis laporan</option>
+            <option value="blast_game">Bukti telah bermain game / nomor DB</option>
+            <option value="blast_wifi">Bukti pembelian atau penggunaan Blast Wifi</option>
+            <option value="share_link">Bukti telah share link</option>
+          </select>
+
+          <div id="dbField" class="hidden">
+            <label>Nomor DB (jika ada)</label>
+            <input id="reportDbNumber" maxlength="100" placeholder="Masukkan nomor DB">
+          </div>
+
+          <div id="wifiField" class="hidden">
+            <label>Keterangan pembelian / Blast Wifi</label>
+            <input id="reportWifiInfo" maxlength="180" placeholder="Contoh: detail transaksi atau paket">
+          </div>
+
+          <div id="linkField" class="hidden">
+            <label>Link yang dibagikan</label>
+            <input id="reportShareLink" type="url" maxlength="1000" placeholder="https://...">
+          </div>
+
+          <label>Keterangan tambahan (opsional)</label>
+          <textarea id="reportNote" rows="3" maxlength="500" placeholder="Tulis keterangan singkat"></textarea>
+
+          <label>Upload screenshot bukti</label>
+          <input id="reportFile" type="file" accept="image/*" required>
+          <div class="file-help">Format gambar saja, maksimal 5 MB. Pastikan screenshot terbaca dan tidak dimanipulasi.</div>
+
+          <button id="submitReportBtn" class="btn primary full" type="submit">Kirim Laporan</button>
+        </form>
+        <div id="reportStatus" class="status" role="status"></div>
+      </div>
+      <div class="notice">Setelah dikirim, laporan berstatus menunggu pemeriksaan. Pengiriman bukti tidak otomatis berarti laporan disetujui atau DB/pendapatan langsung bertambah.</div>
     </section>
 
     <section id="page-profile" class="page hidden">
@@ -112,13 +158,14 @@
       </div>
     </section>
   </main>
-  <footer>MG BUZZER · Versi fondasi 1.0</footer>
+  <footer>MG BUZZER · Versi fondasi 1.1</footer>
 </div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA2bSBKj_YXQqSqOk3sdDFPEP9WXlElHzc",
@@ -133,6 +180,7 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const storage = getStorage(app);
   const $ = id => document.getElementById(id);
   const showStatus = (id, message, isError=false) => {
     const el=$(id); el.textContent=message; el.className="status "+(isError?"err":"ok");
@@ -203,16 +251,86 @@
     }catch(err){showStatus("profileStatus","Gagal menyimpan profil: "+friendlyError(err),true);}
   });
 
+  // Form laporan: screenshot diunggah ke Firebase Storage, metadata disimpan di Firestore.
+  $("reportType").addEventListener("change",()=>{
+    const type=$("reportType").value;
+    $("dbField").classList.toggle("hidden",type!=="blast_game");
+    $("wifiField").classList.toggle("hidden",type!=="blast_wifi");
+    $("linkField").classList.toggle("hidden",type!=="share_link");
+    $("reportDbNumber").required=type==="blast_game";
+    $("reportWifiInfo").required=type==="blast_wifi";
+    $("reportShareLink").required=type==="share_link";
+  });
+
+  $("reportForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const user=auth.currentUser;
+    if(!user){showStatus("reportStatus","Silakan login terlebih dahulu.",true);return;}
+
+    const type=$("reportType").value;
+    const file=$("reportFile").files[0];
+    const allowedTypes=["image/jpeg","image/png","image/webp"];
+    if(!type){showStatus("reportStatus","Pilih jenis laporan.",true);return;}
+    if(!file){showStatus("reportStatus","Pilih screenshot bukti terlebih dahulu.",true);return;}
+    if(!allowedTypes.includes(file.type)){showStatus("reportStatus","File harus berupa JPG, PNG, atau WEBP.",true);return;}
+    if(file.size>5*1024*1024){showStatus("reportStatus","Ukuran file maksimal 5 MB.",true);return;}
+
+    const btn=$("submitReportBtn");
+    btn.disabled=true;btn.textContent="Mengunggah bukti…";
+    showStatus("reportStatus","Mengunggah screenshot ke Firebase Storage…");
+
+    try{
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const filePath=`reports/${user.uid}/${Date.now()}_${safeName}`;
+      const fileRef=ref(storage,filePath);
+      await uploadBytes(fileRef,file,{contentType:file.type});
+      const imageUrl=await getDownloadURL(fileRef);
+
+      const reportData={
+        uid:user.uid,
+        email:user.email||"",
+        memberName:user.displayName||"",
+        type,
+        dbNumber:type==="blast_game"?$("reportDbNumber").value.trim():"",
+        wifiInfo:type==="blast_wifi"?$("reportWifiInfo").value.trim():"",
+        shareLink:type==="share_link"?$("reportShareLink").value.trim():"",
+        note:$("reportNote").value.trim(),
+        imageUrl,
+        storagePath:filePath,
+        imageName:file.name,
+        imageType:file.type,
+        imageSize:file.size,
+        status:"pending",
+        createdAt:serverTimestamp()
+      };
+      await addDoc(collection(db,"reports"),reportData);
+      $("reportForm").reset();
+      $("dbField").classList.add("hidden");
+      $("wifiField").classList.add("hidden");
+      $("linkField").classList.add("hidden");
+      showStatus("reportStatus","Laporan berhasil dikirim dan menunggu pemeriksaan admin.");
+    }catch(err){
+      showStatus("reportStatus","Gagal mengirim laporan: "+friendlyError(err),true);
+    }finally{
+      btn.disabled=false;btn.textContent="Kirim Laporan";
+    }
+  });
+
   document.querySelectorAll(".requestForm").forEach(form=>form.addEventListener("submit",e=>{
     e.preventDefault();
     const amount=Number(form.querySelector("input").value);
     const kind=form.dataset.kind;
-    if(!Number.isInteger(amount)||amount<1||amount>50){
-      showStatus("taskStatus","Masukkan jumlah DB antara 1 sampai 50.",true); return;
+    if(!Number.isInteger(amount)||amount<1||amount>100){
+      showStatus("taskStatus","Masukkan jumlah DB antara 1 sampai 100.",true); return;
     }
     showStatus("taskStatus",`Permintaan ${kind==="blast_game"?"Blast Game":"Blast Wifi"} sebanyak ${amount} DB belum dikirim. Backend pembagian aman perlu disiapkan terlebih dahulu.`,true);
   }));
-  $("shareInfoBtn").addEventListener("click",()=>showStatus("taskStatus","Fitur Share Link akan diaktifkan setelah alur stok link dan verifikasi laporan disiapkan."));
+  $("shareInfoBtn").addEventListener("click",()=>{
+    document.querySelector('[data-page="reports"]').click();
+    $("reportType").value="share_link";
+    $("reportType").dispatchEvent(new Event("change"));
+    showStatus("taskStatus","Silakan isi link dan unggah screenshot bukti pada menu Laporan.");
+  });
   $("gameQuota").textContent="Belum aktif";
   $("wifiQuota").textContent="Belum aktif";
 
@@ -223,7 +341,9 @@
       "auth/weak-password":"Password terlalu lemah.",
       "auth/invalid-credential":"Email atau password salah.",
       "auth/network-request-failed":"Koneksi internet bermasalah.",
-      "permission-denied":"Akses Firestore ditolak. Periksa Security Rules."
+      "permission-denied":"Akses Firestore ditolak. Periksa Firestore Security Rules.",
+      "storage/unauthorized":"Upload ditolak. Periksa Firebase Storage Security Rules.",
+      "storage/canceled":"Upload dibatalkan."
     };
     return map[err.code]||err.message||"Terjadi kesalahan.";
   }
